@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>טרמינל מועדון האיקומרס</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090d; --panel:#0e1219; --panel2:#131924; --line:#1e2635;
+  --ink:#e8edf5; --dim:#8794ab; --dim2:#5d6b84;
+  --acc:#2bf5a0; --acc2:#17c3ff; --warn:#ffb020; --bad:#ff5a6a;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Heebo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 500px at 85% -10%, rgba(23,195,255,.10), transparent 60%),
+    radial-gradient(800px 500px at 10% 0%, rgba(43,245,160,.08), transparent 60%);
+  min-height:100vh;
+}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* ---------- gate ---------- */
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.card{
+  width:100%;max-width:430px;background:var(--panel);border:1px solid var(--line);
+  border-radius:18px;padding:28px 24px;box-shadow:0 30px 70px rgba(0,0,0,.6)
+}
+.logo{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--acc);margin-bottom:10px}
+.card h1{margin:0 0 6px;font-size:25px;font-weight:800;line-height:1.25}
+.card p.sub{margin:0 0 22px;color:var(--dim);font-size:14px;line-height:1.6}
+label{display:block;font-size:12px;color:var(--dim);margin:0 0 6px;font-weight:600}
+input{
+  width:100%;background:#080b11;border:1px solid var(--line);color:var(--ink);
+  border-radius:11px;padding:13px 14px;font-size:15px;font-family:inherit;outline:none
+}
+input:focus{border-color:var(--acc2);box-shadow:0 0 0 3px rgba(23,195,255,.13)}
+#pw{font-family:var(--mono);letter-spacing:.08em}
+.field{margin-bottom:14px}
+button.go{
+  width:100%;margin-top:6px;background:linear-gradient(135deg,var(--acc),#13d4e8);
+  color:#04120c;border:0;border-radius:11px;padding:14px;font-size:16px;font-weight:800;
+  font-family:inherit;cursor:pointer
+}
+button.go:disabled{opacity:.55;cursor:default}
+#err{color:var(--bad);font-size:13px;margin-top:12px;min-height:18px;font-weight:600}
+.hint{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim2);font-size:12px;line-height:1.7}
+
+/* ---------- app ---------- */
+#app{display:none}
+header.top{border-bottom:1px solid var(--line);background:rgba(8,11,17,.86);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+.topin{display:flex;align-items:center;gap:14px;padding:13px 0;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;white-space:nowrap}
+.brand span{color:var(--acc)}
+.weekpill{
+  font-family:var(--mono);font-size:11px;color:var(--acc2);border:1px solid rgba(23,195,255,.35);
+  background:rgba(23,195,255,.08);padding:4px 9px;border-radius:999px;white-space:nowrap
+}
+.who{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim)}
+.who b{color:var(--ink)}
+.out{background:none;border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:6px 11px;font-size:12px;cursor:pointer;font-family:inherit}
+
+.hero{padding:26px 0 6px}
+.hero h2{margin:0 0 8px;font-size:27px;font-weight:800}
+.hero p{margin:0;color:var(--dim);font-size:14.5px;line-height:1.75;max-width:780px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:120px}
+.stat b{display:block;font-family:var(--mono);font-size:20px;color:var(--acc)}
+.stat i{font-style:normal;font-size:11.5px;color:var(--dim)}
+
+.tabs{display:flex;gap:8px;margin:22px 0 4px;border-bottom:1px solid var(--line)}
+.tab{
+  background:none;border:0;border-bottom:3px solid transparent;color:var(--dim);
+  font-family:inherit;font-size:16px;font-weight:700;padding:11px 16px;cursor:pointer;display:flex;gap:8px;align-items:center
+}
+.tab .n{font-family:var(--mono);font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--dim)}
+.tab.on{color:var(--ink);border-bottom-color:var(--acc)}
+.tab.on .n{color:var(--acc);border-color:rgba(43,245,160,.4)}
+
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 18px}
+.tools input{max-width:300px}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit}
+.chip.on{background:rgba(43,245,160,.12);border-color:rgba(43,245,160,.45);color:var(--acc)}
+
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-bottom:50px}
+@media (max-width:900px){#list{grid-template-columns:1fr}}
+.row{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;display:flex;flex-direction:column;gap:11px;min-width:0}
+.row.fresh{border-color:rgba(43,245,160,.3)}
+.rhead{display:flex;align-items:flex-start;gap:10px}
+.idx{font-family:var(--mono);font-size:12px;color:var(--dim2);padding-top:3px;min-width:22px}
+.rtitle{min-width:0;flex:1}
+.dom{font-family:var(--mono);font-size:14.5px;font-weight:700;color:var(--acc2);word-break:break-all;text-decoration:none}
+.dom:hover{text-decoration:underline}
+.adv{font-size:12.5px;color:var(--dim);margin-top:2px}
+.live{
+  font-size:11px;font-weight:700;white-space:nowrap;border-radius:999px;padding:4px 9px;
+  background:rgba(43,245,160,.12);border:1px solid rgba(43,245,160,.4);color:var(--acc)
+}
+.live.q{background:rgba(255,176,32,.1);border-color:rgba(255,176,32,.4);color:var(--warn)}
+.prod{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:11px 12px}
+.prod .k{font-size:10.5px;color:var(--dim2);font-weight:700;letter-spacing:.04em;margin-bottom:4px}
+.prod .v{font-size:14.5px;font-weight:600;line-height:1.45}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--dim)}
+.meta span{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:3px 8px;font-family:var(--mono)}
+.why{font-size:13.5px;color:#c3cde0;line-height:1.72;border-inline-start:3px solid rgba(43,245,160,.35);padding-inline-start:11px}
+.why .k{display:block;font-size:10.5px;color:var(--acc);font-weight:700;letter-spacing:.05em;margin-bottom:4px}
+.btns{display:flex;flex-direction:column;gap:7px;margin-top:auto}
+.btn{
+  display:block;text-align:center;text-decoration:none;font-size:13px;font-weight:700;
+  background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px
+}
+.btn:hover{border-color:var(--dim2)}
+.btn.ads{background:rgba(23,195,255,.1);border-color:rgba(23,195,255,.35);color:#9fe4ff}
+.btn.ali{background:rgba(255,120,30,.1);border-color:rgba(255,120,30,.33);color:#ffbe93}
+.btn.site{background:rgba(43,245,160,.08);border-color:rgba(43,245,160,.28);color:#9df3cd}
+.sup{font-size:11.5px;color:var(--dim2);line-height:1.6}
+footer{border-top:1px solid var(--line);color:var(--dim2);font-size:12px;line-height:1.9;padding:22px 0 40px}
+.note{background:var(--panel);border:1px solid var(--line);border-inline-start:3px solid var(--warn);border-radius:12px;padding:13px 15px;color:var(--dim);font-size:13px;line-height:1.75;margin:0 0 20px}
+.empty{color:var(--dim2);padding:40px 0;text-align:center;grid-column:1/-1}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <form class="card" id="gform" autocomplete="off">
+    <div class="logo">ECOM CLUB // TERMINAL</div>
+    <h1>טרמינל מועדון האיקומרס</h1>
+    <p class="sub">כל שבוע נכנסים לכאן 10 אתרים חדשים שמריצים מודעות ממומנות במטה ברגע זה, עם המוצר שלהם ועם הספק בעלי אקספרס. ארצות הברית וישראל.</p>
+
+    <div class="field">
+      <label for="nm">השם שלך</label>
+      <input id="nm" placeholder="איך קוראים לך" required>
+    </div>
+    <div class="field">
+      <label for="pw">סיסמת השבוע</label>
+      <input id="pw" type="password" placeholder="••••••••••" required>
+    </div>
+    <button class="go" id="gbtn" type="submit">כניסה לטרמינל</button>
+    <div id="err"></div>
+    <div class="hint">הסיסמה מתחלפת כל יום ראשון ב-14:00 יחד עם העדכון השבועי. אין שם משתמש, רק סיסמה אחת לכל המועדון.</div>
+  </form>
+</div>
+
+<div id="app">
+  <header class="top"><div class="wrap topin">
+    <div class="brand">טרמינל <span>מועדון האיקומרס</span></div>
+    <div class="weekpill" id="wk"></div>
+    <div class="who">מחובר: <b id="who"></b><button class="out" id="logout">יציאה</button></div>
+  </div></header>
+
+  <div class="wrap">
+    <div class="hero">
+      <h2>האתרים שמרוויחים כסף עכשיו</h2>
+      <p>כל אתר ברשימה מריץ מודעות ממומנות במטה, יש לו מוצר אחד ברור, והמוצר שלו נמצא להשגה בעלי אקספרס. לא לקחנו קמעונאים גדולים ולא מותגים שאי אפשר לשחזר. כל שורה היא תרגיל: תפתחו את המודעות שלהם, תראו את הזווית, תפתחו את הספק, ותבינו את המרווח.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab on" data-t="il">ישראל <span class="n" id="nil"></span></button>
+      <button class="tab" data-t="us">ארצות הברית <span class="n" id="nus"></span></button>
+    </div>
+
+    <div class="tools">
+      <input id="q" placeholder="חיפוש לפי אתר, מוצר או קטגוריה">
+      <div id="cats"></div>
+    </div>
+
+    <div class="note" id="note"></div>
+    <div id="list"></div>
+
+    <footer>
+      <div>הנתונים נאספו ואומתו בתאריך <b id="dt"></b>. סטטוס המודעות נבדק אחת אחת בספריית המודעות של מטה.</div>
+      <div>הקישור לעלי אקספרס הוא המוצר הקרוב ביותר שנמצא, לא בהכרח אותו ספק. תשוו תמונות ומידות לפני שאתם מזמינים.</div>
+      <div>הלוח הזה מיועד ללמידה ולמחקר שוק. אל תעתיקו קריאייטיב, תמונות או טקסט של אף אתר, תעתיקו את המחשבה.</div>
+    </footer>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+let DATA = null, TAB = 'il', CAT = '', META = null;
+
+async function unlock(pw) {
+  const m = META || (META = await (await fetch('meta.json?v=' + Date.now())).json());
+  const key = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: b64d(m.salt), iterations: m.iters, hash: 'SHA-256' },
+    await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']),
+    256
+  );
+  const ck = await crypto.subtle.importKey('raw', key, 'AES-GCM', false, ['decrypt']);
+  const blob = b64d(await (await fetch('payload.enc?v=' + Date.now())).text());
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(m.iv) }, ck, blob);
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function adLinks(r) {
+  const c = r.country === 'us' ? 'US' : 'IL';
+  const all = r.page_id
+    ? 'https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=' + c +
+      '&view_all_page_id=' + r.page_id
+    : 'https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=' + c +
+      '&q=' + encodeURIComponent(r.ad_query || r.brand || r.store) + '&search_type=keyword_unordered';
+  const one = r.ad_id ? 'https://www.facebook.com/ads/library/?id=' + r.ad_id : null;
+  return { all, one };
+}
+
+function card(r, i) {
+  const L = adLinks(r);
+  const fresh = /2026$/.test(r.ad_start || '') &&
+    /^(2[0-9]|1[0-9])\.(11|12)\./.test(r.ad_start || '');
+  const live = r.ad_status === 'ACTIVE'
+    ? '<div class="live">מודעות פעילות</div>'
+    : '<div class="live q">לבדיקה חיה</div>';
+
+  const meta = [];
+  if (r.cat) meta.push(r.cat);
+  if (r.ad_start) meta.push('מפרסם מאז ' + r.ad_start);
+  if (r.ads) meta.push(r.ads + ' מודעות בספרייה');
+  if (r.seen && !r.ad_start) meta.push('נראה בספרייה ' + r.seen);
+
+  let sup = '';
+  if (r.ali) {
+    sup = '<a class="btn ali" href="' + esc(r.ali) + '" target="_blank" rel="noopener">המוצר בעלי אקספרס</a>';
+  } else if (r.suppliers && r.suppliers.length) {
+    sup = r.suppliers.slice(0, 2).map((s, n) =>
+      '<a class="btn ali" href="' + esc(s.url) + '" target="_blank" rel="noopener">' +
+      (n === 0 ? 'חיפוש הספק בעלי אקספרס' : 'חיפוש ספק נוסף') +
+      (s.price ? ' · ' + esc(s.price) : '') + '</a>').join('');
+  } else {
+    sup = '<a class="btn ali" href="https://www.aliexpress.com/w/wholesale-' +
+      encodeURIComponent(String(r.product || '').toLowerCase().replace(/[^a-z0-9]+/g, '-')) +
+      '.html" target="_blank" rel="noopener">חיפוש חי בעלי אקספרס</a>';
+  }
+
+  return '<div class="row' + (fresh ? ' fresh' : '') + '">' +
+    '<div class="rhead"><div class="idx">' + String(i + 1).padStart(2, '0') + '</div>' +
+      '<div class="rtitle"><a class="dom" href="https://' + esc(r.store) + '" target="_blank" rel="noopener">' +
+        esc(r.store) + '</a>' +
+        '<div class="adv">' + esc(r.adv || r.brand || '') + '</div></div>' + live + '</div>' +
+    '<div class="prod"><div class="k">המוצר שהם מוכרים</div><div class="v">' + esc(r.product) + '</div></div>' +
+    (meta.length ? '<div class="meta">' + meta.map(x => '<span>' + esc(x) + '</span>').join('') + '</div>' : '') +
+    '<div class="why"><span class="k">למה זה עובד</span>' + esc(r.why) + '</div>' +
+    '<div class="btns">' +
+      '<a class="btn ads" href="' + L.all + '" target="_blank" rel="noopener">כל המודעות הפעילות שלהם במטה</a>' +
+      (L.one ? '<a class="btn" href="' + L.one + '" target="_blank" rel="noopener">המודעה שאימתנו, פתח וראה</a>' : '') +
+      '<a class="btn site" href="' + (r.lp ? esc(r.lp) : 'https://' + esc(r.store)) +
+        '" target="_blank" rel="noopener">' + (r.lp ? 'דף הנחיתה שהם מריצים' : 'האתר שלהם') + '</a>' +
+      sup +
+    '</div></div>';
+}
+
+function render() {
+  const rows = (DATA[TAB] || []).map(r => Object.assign({ country: TAB }, r));
+  const q = ($('#q').value || '').trim().toLowerCase();
+  const out = rows.filter(r => {
+    if (CAT && r.cat !== CAT) return false;
+    if (!q) return true;
+    return (r.store + ' ' + (r.adv || '') + ' ' + (r.brand || '') + ' ' + r.product + ' ' + r.cat)
+      .toLowerCase().includes(q);
+  });
+  $('#list').innerHTML = out.length
+    ? out.map(card).join('')
+    : '<div class="empty">אין תוצאות לחיפוש הזה</div>';
+
+  const cats = [...new Set(rows.map(r => r.cat))].filter(Boolean);
+  $('#cats').innerHTML = cats.map(c =>
+    '<button class="chip' + (CAT === c ? ' on' : '') + '" data-c="' + esc(c) + '">' + esc(c) + '</button>').join('');
+  $('#cats').querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    CAT = (CAT === b.dataset.c) ? '' : b.dataset.c; render();
+  });
+
+  $('#note').textContent = TAB === 'il'
+    ? 'בטאב הזה כל 20 האתרים נבדקו אחד אחד: פתחנו את המודעה שלהם בספריית המודעות של מטה ואימתנו שהיא פעילה ב-1 בדצמבר 2026. לחיצה על הכפתור הכחול מראה את כל המודעות הפעילות של אותו מפרסם.'
+    : 'בטאב הזה האתרים נשלפו ממאגר דפי נחיתה שנסרקו מתוך מודעות פעילות, יחד עם התאריך שבו הדף נראה לאחרונה במודעה ומספר המודעות עליו. לחיצה על הכפתור הכחול פותחת חיפוש חי בספריית המודעות כדי לראות מה הם מריצים עכשיו.';
+}
+
+function boot(data, name) {
+  DATA = data;
+  $('#gate').style.display = 'none';
+  $('#app').style.display = 'block';
+  $('#who').textContent = name;
+  $('#wk').textContent = 'עדכון ' + data.week;
+  $('#dt').textContent = data.date;
+  $('#nil').textContent = (data.il || []).length;
+  $('#nus').textContent = (data.us || []).length;
+  const tot = (data.il || []).length + (data.us || []).length;
+  $('#stats').innerHTML =
+    '<div class="stat"><b>' + tot + '</b><i>אתרים בטרמינל</i></div>' +
+    '<div class="stat"><b>' + (data.il || []).length + '</b><i>חנויות ישראליות</i></div>' +
+    '<div class="stat"><b>' + (data.us || []).length + '</b><i>חנויות אמריקאיות</i></div>' +
+    '<div class="stat"><b>' + (data.new_this_week || 0) + '</b><i>נוספו השבוע</i></div>';
+  $('#q').oninput = render;
+  document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+    t.classList.add('on'); TAB = t.dataset.t; CAT = ''; render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  render();
+}
+
+$('#gform').onsubmit = async ev => {
+  ev.preventDefault();
+  const name = $('#nm').value.trim(), pw = $('#pw').value;
+  if (name.length < 2) { $('#err').textContent = 'תכתוב את השם שלך'; return; }
+  $('#gbtn').disabled = true; $('#gbtn').textContent = 'פותח...'; $('#err').textContent = '';
+  try {
+    const data = await unlock(pw);
+    try {
+      localStorage.setItem('ect', JSON.stringify({ n: name, p: pw, w: data.week }));
+    } catch (e) {}
+    log(name, data.week);
+    boot(data, name);
+  } catch (e) {
+    $('#err').textContent = 'סיסמה שגויה. הסיסמה מתחלפת כל יום ראשון ב-14:00.';
+    $('#gbtn').disabled = false; $('#gbtn').textContent = 'כניסה לטרמינל';
+  }
+};
+
+$('#logout').onclick = () => { try { localStorage.removeItem('ect'); } catch (e) {} location.reload(); };
+
+const LOG_ENDPOINT = '';
+function log(name, week) {
+  if (!LOG_ENDPOINT) return;
+  try {
+    fetch(LOG_ENDPOINT, {
+      method: 'POST', mode: 'cors', keepalive: true,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, week, at: new Date().toISOString() })
+    }).catch(() => {});
+  } catch (e) {}
+}
+
+(async () => {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem('ect') || 'null'); } catch (e) {}
+  if (!s || !s.p) return;
+  try { boot(await unlock(s.p), s.n || 'חבר המועדון'); }
+  catch (e) { try { localStorage.removeItem('ect'); } catch (e2) {} }
+})();
+</script>
+</body>
+</html>
