@@ -244,14 +244,21 @@ function card(r, i) {
     ? '<div class="winner"><div class="k">המודעה המנצחת, הכי הרבה חשיפות אצלם</div>' +
       '<div class="t">מודעה ' + esc(r.winner_ad) + '</div>' +
       '<div class="s">רצה מאז ' + esc(r.winner_since) + ' · ' + r.winner_days + ' ימים · מתוך ' +
-      esc(ads) + ' מודעות פעילות</div></div>'
+      esc(ads) + ' מודעות פעילות</div>' +
+      (r.ad_dest ? '<div class="s" style="margin-top:6px;direction:ltr;text-align:left;' +
+        'font-size:11px;word-break:break-all;opacity:.85">' +
+        esc(decodeURI(r.ad_dest).slice(0, 110)) + '</div>' : '') + '</div>'
     : '<div class="winner"><div class="k">הדף שהם הכי מהמרים עליו</div>' +
       '<div class="t">' + esc(r.lp_title || r.lp) + '</div>' +
       '<div class="s">' + num(r.winner_ads) + ' מודעות · מאז ' + esc(r.winner_since) + ' · ' +
       r.winner_days + ' ימים · ' + num(r.pages_seen) + ' דפים בסך הכל</div></div>';
 
   let sup = '';
-  if (r.ali_examples && r.ali_examples.length) {
+  if (r.private_label) {
+    sup = '<div class="sup"><div class="k">אין ספק בעלי אקספרס</div>' +
+      '<div style="font-size:12.5px;color:#6b4320;line-height:1.6">זה מוצר פרטי לייבל, תוסף שמיוצר עבורם. ' +
+      'מה שלומדים כאן זה את מבנה הפאנל ואת הזווית, לא את הייבוא.</div></div>';
+  } else if (r.ali_examples && r.ali_examples.length) {
     sup = '<div class="sup"><div class="k">מה מוצאים בעלי אקספרס' +
       (r.cost_hint ? ' · עלות ספק מ-' + r.cost_hint + ' דולר' : '') + '</div><ul>' +
       r.ali_examples.map(e => '<li>' + esc(e.title) +
@@ -274,9 +281,11 @@ function card(r, i) {
       (isIL && r.winner_ad
         ? '<a class="btn" href="https://www.facebook.com/ads/library/?id=' + esc(r.winner_ad) +
           '" target="_blank" rel="noopener">פתח את המודעה המנצחת</a>' : '') +
-      '<a class="btn site" href="' + (r.lp ? esc(r.lp) : 'https://' + esc(r.store)) +
-        '" target="_blank" rel="noopener">' + (r.lp ? 'דף הנחיתה שהם מריצים' : 'האתר שלהם') + '</a>' +
-      '<a class="btn ali" href="' + esc(r.ali) + '" target="_blank" rel="noopener">חיפוש הספק בעלי אקספרס</a>' +
+      '<a class="btn site" href="' + esc(r.ad_dest || r.lp || ('https://' + r.store)) +
+        '" target="_blank" rel="noopener">' +
+        (r.ad_dest ? 'דף המוצר שהמודעה שולחת אליו' : (r.lp ? 'דף הנחיתה שהם מריצים' : 'האתר שלהם')) + '</a>' +
+      (r.ali ? '<a class="btn ali" href="' + esc(r.ali) +
+        '" target="_blank" rel="noopener">חיפוש הספק בעלי אקספרס</a>' : '') +
     '</div></div>';
 }
 
@@ -307,7 +316,7 @@ function render() {
   });
 
   $('#note').textContent = TAB === 'il'
-    ? 'כל 20 האתרים כאן נבדקו ידנית בספריית המודעות של מטה ב-1 בדצמבר 2026: נפתח חשבון המודעות של כל מפרסם, נספרו המודעות הפעילות שלו, ונשלפה המודעה עם הכי הרבה חשיפות ותאריך העלייה שלה.'
+    ? 'כל שורה כאן נבנתה מתוך המודעה המנצחת עצמה ולא מתוך רשימה: פתחנו את המודעה עם הכי הרבה חשיפות אצל כל מפרסם, קראנו את הטקסט, ושלפנו את כתובת היעד שאליה היא שולחת. המוצר שכתוב כאן הוא המוצר שהמודעה הזאת מוכרת, וזה לא תמיד המוצר המוכר של החנות.'
     : 'האתרים כאן נמדדו במאגר דפי נחיתה שנסרקים מתוך מודעות פעילות. המספר הוא כמות המודעות שרצות על אותו דף נחיתה, וזה הסימן הכי חזק לאן הולך התקציב שלהם. אתרים שלא הצלחנו להוכיח שהם עדיין באוויר לא נכנסו ללוח.';
 }
 
